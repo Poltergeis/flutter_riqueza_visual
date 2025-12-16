@@ -1,4 +1,3 @@
-// lib/provider/profile_provider.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riqueza_visual/models/user_model.dart';
 

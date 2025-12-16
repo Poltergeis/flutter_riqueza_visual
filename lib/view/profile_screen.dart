@@ -1,4 +1,3 @@
-// lib/view/profile_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riqueza_visual/provider/profile_provider.dart';
 import 'package:provider/provider.dart';
