@@ -73,13 +73,11 @@ class ProfileScreen extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            // Patrón decorativo
             Positioned.fill(
               child: CustomPaint(
                 painter: CirclePatternPainter(),
               ),
             ),
-            // Gradiente inferior
             Positioned(
               bottom: 0,
               left: 0,
@@ -98,7 +96,6 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
-            // Icono decorativo
             Positioned(
               top: 40,
               right: 20,
@@ -125,7 +122,6 @@ class ProfileScreen extends StatelessWidget {
           Stack(
             alignment: Alignment.center,
             children: [
-              // Marco decorativo animado
               AnimatedContainer(
                 duration: const Duration(milliseconds: 800),
                 curve: Curves.easeInOut,
@@ -151,7 +147,6 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              // Círculo interno blanco
               Container(
                 width: 150,
                 height: 150,
@@ -167,7 +162,6 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              // Foto de perfil
               GestureDetector(
                 onTap: () {
                   viewModel.updateName('UpdatedGamer');
@@ -208,7 +202,6 @@ class ProfileScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 15),
-          // Nombre del usuario
           FadeTransition(
             opacity: AlwaysStoppedAnimation(viewModel.animationValue),
             child: Text(
@@ -221,7 +214,6 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 5),
-          // Nivel con icono
           FadeTransition(
             opacity: AlwaysStoppedAnimation(viewModel.animationValue),
             child: Container(
@@ -299,7 +291,6 @@ class ProfileScreen extends StatelessWidget {
               String key = viewModel.user.stats.keys.elementAt(index);
               int value = viewModel.user.stats[key]!;
               
-              // Colores diferentes para cada tarjeta
               List<Color> gradientColors = [
                 [const Color(0xFF667EEA), const Color(0xFF764BA2)],
                 [const Color(0xFFF093FB), const Color(0xFFF5576C)],
@@ -307,7 +298,6 @@ class ProfileScreen extends StatelessWidget {
                 [const Color(0xFFFFD700), const Color(0xFFFFA500)],
               ][index % 4];
 
-              // Iconos para cada estadística
               IconData icon = [
                 Icons.sports_esports,
                 Icons.emoji_events,
@@ -338,7 +328,6 @@ class ProfileScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   child: Stack(
                     children: [
-                      // Patrón de fondo
                       Positioned(
                         right: -20,
                         bottom: -20,
@@ -348,7 +337,6 @@ class ProfileScreen extends StatelessWidget {
                           color: Colors.white.withOpacity(0.2),
                         ),
                       ),
-                      // Contenido
                       Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: Column(
@@ -509,7 +497,6 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-// Custom Painter para el patrón del banner
 class CirclePatternPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -517,7 +504,6 @@ class CirclePatternPainter extends CustomPainter {
       ..color = Colors.white.withOpacity(0.1)
       ..style = PaintingStyle.fill;
 
-    // Dibujar círculos decorativos
     canvas.drawCircle(Offset(size.width * 0.2, size.height * 0.3), 40, paint);
     canvas.drawCircle(Offset(size.width * 0.8, size.height * 0.6), 60, paint);
     canvas.drawCircle(Offset(size.width * 0.5, size.height * 0.1), 30, paint);
